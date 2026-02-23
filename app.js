@@ -25,7 +25,15 @@ function renderMovies() {
         div.className = "movie-item";
         div.innerHTML = `
             <span><strong>${movie.title}</strong> (${movie.year})</span>
+            <div>
+                <button class="btn btn-delete" onclick="deleteMovieById(${movie.id})">Eliminar</button>
+            </div>
         `;
         container.appendChild(div);
     });
+}
+
+function deleteMovieById(id) {
+    movies = movies.filter(movie => movie.id !== id);
+    renderMovies();
 }
