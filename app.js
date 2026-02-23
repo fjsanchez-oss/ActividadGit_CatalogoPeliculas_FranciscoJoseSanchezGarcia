@@ -26,11 +26,29 @@ function renderMovies() {
         div.innerHTML = `
             <span><strong>${movie.title}</strong> (${movie.year})</span>
             <div>
+                <button class="btn btn-add" onclick="editMovieById(${movie.id})">Editar</button>
                 <button class="btn btn-delete" onclick="deleteMovieById(${movie.id})">Eliminar</button>
             </div>
         `;
         container.appendChild(div);
     });
+}
+
+function editMovieById(id) {
+    const movie = movies.find(m => m.id === id);
+    if (!movie) return;
+
+    const newTitle = prompt("Nuevo título:", movie.title);
+    const newYear = prompt("Nuevo año:", movie.year);
+
+    if (newTitle !== null && newTitle.trim() !== "") {
+        movie.title = newTitle.trim();
+    }
+    if (newYear !== null && newYear.trim() !== "") {
+        movie.year = newYear.trim();
+    }
+
+    renderMovies();
 }
 
 function deleteMovieById(id) {
